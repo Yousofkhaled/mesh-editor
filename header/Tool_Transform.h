@@ -2,6 +2,7 @@
 
 #include "raylib.h"
 #include "raymath.h"
+#include <OpenGL/gl.h>
 
 #include "helper.h"
 #include "Object.h"
@@ -388,11 +389,11 @@ void tool_transform_render(Tool_Transform& self, const Camera3D& camera, const V
     // TODO: Revise this. Tools should have depth testing enabled between each other.
 
     rlDrawRenderBatchActive(); // force flush before changing rendering behavior.
-    rlDisableDepthTest();
+
+    glClear(GL_DEPTH_BUFFER_BIT);
 
     render_translation_controls(self, camera, forward_vector);
     render_rotation_controls(self, camera, forward_vector);
 
     rlDrawRenderBatchActive(); // force flush before restoring rendering behavior.
-    rlEnableDepthTest();
 }

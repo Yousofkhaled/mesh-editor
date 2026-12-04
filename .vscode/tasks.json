@@ -7,9 +7,12 @@
             "command": "/usr/bin/g++",
             "args": [
                 "-fdiagnostics-color=always",
+                "-DGL_SILENCE_DEPRECATION=1",
                 "-g",
                 "-I${workspaceFolder}",
                 "-I${workspaceFolder}/header",
+                "-framework",
+                "OpenGL",
                 "${file}",
                 "`pkg-config",
                 "--libs",
