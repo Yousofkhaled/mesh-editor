@@ -13,6 +13,7 @@
 struct Tool_Transform
 {
     static float axis_length;
+    static float cone_length;
     static float axis_radius;
 
     static float rotation_gizmo_radius;
@@ -29,6 +30,7 @@ struct Tool_Transform
     Object* target{};
 };
 float Tool_Transform::axis_length = 4.0f;
+float Tool_Transform::cone_length = 0.8f;
 float Tool_Transform::axis_radius = 0.1f;
 
 float Tool_Transform::rotation_gizmo_radius = 1.0f;
@@ -305,9 +307,16 @@ void render_translation_controls(Tool_Transform& self, const Camera3D& camera, c
     for (int i = 0; i < 3; ++i)
     {
         DrawCylinderEx(object_center, 
+                        object_center + axes[i] * (Tool_Transform::axis_length - Tool_Transform::cone_length), 
+                        Tool_Transform::axis_radius, 
+                        Tool_Transform::axis_radius, 
+                        12, 
+                        colors[i]);
+
+        DrawCylinderEx(object_center + axes[i] * (Tool_Transform::axis_length - Tool_Transform::cone_length), 
                         object_center + axes[i] * Tool_Transform::axis_length, 
-                        Tool_Transform::axis_radius, 
-                        Tool_Transform::axis_radius, 
+                        Tool_Transform::axis_radius * 2.0f, 
+                        0.0f, 
                         12, 
                         colors[i]);
     }

@@ -20,6 +20,7 @@ struct Object
     };
     KIND kind;
 
+    // TODO(Cleanup): Use a union
     Cube as_cube;
 
     Model as_model;
