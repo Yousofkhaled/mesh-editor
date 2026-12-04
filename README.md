@@ -7,5 +7,4 @@ It uses raylib(https://github.com/raysan5/raylib) as a base.
 
 So far I added camera controls, selection and transformation tools (translation and rotation gizmos). The plan is to handle complex mesh boolean operations, and maybe add some mesh editing tools.
 
-<img width="912" height="590" alt="Screen Shot 2026-11-01 at 12 02 16 AM" src="https://github.com/user-attachments/assets/76454573-522d-44ff-b2fb-5316ef9f9ff1" />
-
+<img width="912" height="590" alt="Screen Shot 2026-12-04 at 8 12 09 PM" src="https://github.com/user-attachments/assets/f639b809-5291-435f-aa00-17d646f7f482" />
